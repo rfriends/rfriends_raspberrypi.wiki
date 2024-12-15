@@ -16,7 +16,15 @@ imgファイルをmicroSDに書く。
   
 ### ３．wifiアクセス情報を追加する。
   
-wpa_supplicant.confを自環境に合わせて修正し、microSDに追加する。  
+wpa_supplicant.confを自環境に合わせてssid,passwdを設定し、microSDに追加する。  
+  
+ctrl_interface=/var/run/wpa_supplicant Group=netdev  
+update_config=1  
+country=JP  
+network={  
+ssid="SSID"  
+psk="password"  
+}  
   
 ### ４．RaspberryPiにmicroSDをセットし起動する。
   
