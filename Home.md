@@ -31,8 +31,8 @@ psk="password"
 ### ５．rfriedns3にアクセスする。  
   
 Webサーバ（lighttpd）が自動で起動しているので、任意ブラウザでアクセスする。  
-http://rfriends3  
-又はIPアドレスを調べてアクセスする。  
+http://rfriends3:8000  
+又はPC等を使用してIPアドレスを調べてアクセスする。  
   
 ### ６．microSDの領域拡張を行う。  
   
