@@ -1,7 +1,6 @@
-rfriends3 for RaspebrryPiの使用方法（簡易版）
-
-
-
+## rfriends3 for RaspebrryPiの使用方法（簡易版）
+  
+  
 ### １．rfriends3のシステムイメージをダウンロードする。   
 
 下記のリンクを右クリックして「名前をつけてリンク先を保存する」。   
