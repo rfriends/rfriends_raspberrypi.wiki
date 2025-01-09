@@ -10,47 +10,48 @@
 ・Raspberry Pi 3 Model B
 ・Raspberry Pi Zero W/Zero 2W
 
-### Network環境
-
-１）WAN,LAN
-当然ですが、常時外部ネットワークにつながる環境が必要です。ルータ、DHCP等、わかりやすく言えばスマホがWiFi接続できる環境
-
-２）PC
-WindowsPCまたはLinuxPCが必要です。Macでも可能だと思います。Androidでもできないかと試してみましたが、microSDへの書き込みが無理でした。稼働後は大丈夫ですが。以下は主にwindowsPCでの操作を記述しています。 
-
-### Raspberry pi 一式
-
-・Raspberry Pi 3 Model B または Raspberry Pi Zero W/Zero 2W
-・5V/2.5A ACアダプタ （Zeroの場合は2A）
-注意：低アンペアのアダプタでも動作しますが不安定になる可能性があります。
-・LANケーブル（有線接続の場合）
-・microSDカード Class10 UHS-I（8GB以上、できれば32GB,64GB,128GB）
-・microSDリーダ
-
-必要に応じて
-
-・Raspberry Pi ケース
-・ヒートシンク
-
-### SDカード用ツール
-
-１）SDメモリーカードフォーマッター
-
-SDメモリカードをフォーマットします。
-https://www.sdcard.org/ja/downloads-2/formatter-2/
-
-２）Win32DiskImager
-
-イメージをSDメモリカードに書き込みます。
-https://ja.osdn.net/projects/sfnet_win32diskimager/releases/
-
-### ssh,smb,ftpクライアント
-
-WindowsPC環境では、sshはteraterm、smbはPCのエクスプローラ、ftpはfilezilla がおすすめ。
-LinuxPC環境では標準ツールが使えます。
-Android環境では、sshはConnectBot(Kenny Root)、smbはファイルマネージャ＋(flashlihgt+clock)、ftpはFtpCafe(Droidware UK) がおすすめ。
-他の環境の方は、ssh,smb,ftpで検索してください。
-
+### Network環境  
+  
+１）WAN,LAN  
+当然ですが、常時外部ネットワークにつながる環境が必要です。ルータ、DHCP等、わかりやすく言えばスマホがWiFi接続できる環境  
+  
+２）PC  
+WindowsPCまたはLinuxPCが必要です。Macでも可能だと思います。Androidでもできないかと試してみましたが、microSDへの書き込みが無理でした。  
+稼働後は大丈夫ですが。以下は主にwindowsPCでの操作を記述しています。   
+   
+### Raspberry pi 一式  
+  
+・Raspberry Pi 3 Model B または Raspberry Pi Zero W/Zero 2W  
+・5V/2.5A ACアダプタ （Zeroの場合は2A）  
+注意：低アンペアのアダプタでも動作しますが不安定になる可能性があります。  
+・LANケーブル（有線接続の場合）  
+・microSDカード Class10 UHS-I（8GB以上、できれば32GB,64GB,128GB）  
+・microSDリーダ  
+  
+必要に応じて  
+  
+・Raspberry Pi ケース  
+・ヒートシンク  
+  
+### SDカード用ツール  
+  
+１）SDメモリーカードフォーマッター  
+  
+SDメモリカードをフォーマットします。  
+https://www.sdcard.org/ja/downloads-2/formatter-2/  
+  
+２）Win32DiskImager  
+  
+イメージをSDメモリカードに書き込みます。  
+https://ja.osdn.net/projects/sfnet_win32diskimager/releases/  
+  
+### ssh,smb,ftpクライアント  
+  
+WindowsPC環境では、sshはteraterm、smbはPCのエクスプローラ、ftpはfilezilla がおすすめ。  
+LinuxPC環境では標準ツールが使えます。  
+Android環境では、sshはConnectBot(Kenny Root)、smbはファイルマネージャ＋(flashlihgt+clock)、ftpはFtpCafe(Droidware UK) がおすすめ。  
+他の環境の方は、ssh,smb,ftpで検索してください。  
+  
 ### １．rfriends3のシステムイメージをダウンロードする。   
 
 イメージはraspios(Raspios GNU/Linux 11 bullseye lite)上にrfriends3をインストールし各種設定を行ったものです。
