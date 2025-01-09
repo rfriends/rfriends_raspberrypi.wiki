@@ -9,6 +9,7 @@
 ・Raspberry Pi 2
 ・Raspberry Pi 3 Model B
 ・Raspberry Pi Zero W/Zero 2W
+![20190821112722](https://github.com/user-attachments/assets/182b6c43-674a-4590-bd99-aaff592a810e)
 
 ### Network環境  
   
@@ -65,11 +66,21 @@ http://rfbuddy.s296.xrea.com/storage/wpa_supplicant.conf
 ## ２．イメージをmicroSDに書く。
   
 zipファイルを解凍しimgファイルを抽出する。（約8GB）  
-Win32DiskImagerを使って、imgファイルをmicroSDに書く。
+Win32DiskImagerを使って、imgファイルをmicroSDに書く。  
+![20190821130510](https://github.com/user-attachments/assets/2dd51053-0167-4e91-a4cc-ed2f91ab1ab9)
+
   
 ## ３．wifiアクセス情報を追加する。
   
-有線LAN接続の場合、この設定は不要です。
+有線LAN接続の場合、この設定は不要です。  
+  
+イメージを書き込んだmicroSDをPCに接続してください。以下のようなアラーム画面が出ますがキャンセルしてください。フォーマットしてはいけません。ドライブ名は環境により異なります。  
+![20190821143217](https://github.com/user-attachments/assets/b491c444-7b8c-4ba9-bfb4-5ae3574c7e7e)
+  
+エクスプローラで確認すると、bootという領域（fat32フォーマット）が認識されているはずです。  
+  
+![20190821143153-500x74](https://github.com/user-attachments/assets/90116423-abcc-4edc-9ae2-1270b8b155d0)
+  
 
 wpa_supplicant.confに自環境に合わせてssid,passwdを設定し、microSDに追加する。  
   
@@ -86,7 +97,7 @@ psk="password"
 ```
 　$ wpa_passphrase "SSID" "password"
 ```  
-  
+
 ## ４．RaspberryPiにmicroSDをセットし起動する。  
   
 注意：一度起動すると、wpa_supplicant.conf は　/etc/wpa_supplicantディレクトリに移動し、boot領域からは削除されます。  
@@ -109,6 +120,8 @@ http://www.advanced-ip-scanner.com
 RFRIENDS3 192.168.1.*** Raspberry Pi Foundation B8:27:EB:**:**:**
 ```
 こんな感じで見つかると思います。
+![20230720011542-500x392](https://github.com/user-attachments/assets/554e93f2-2fa6-4baf-898c-2e88f568011d)
+
   
 ## ６．microSDの領域拡張を行う。  
   
@@ -123,6 +136,8 @@ RFRIENDS3 192.168.1.*** Raspberry Pi Foundation B8:27:EB:**:**:**
 ```
 $ df -h
 ```
+![disksize-500x342](https://github.com/user-attachments/assets/be81c544-1f90-441f-8cf9-6029810280e1)
+
   
 ## ７．rfriends3を最新にする。  
   
@@ -138,12 +153,20 @@ $ df -h
 ### 8.2 samba
   
 PCのエクスプローラから、\\192.168.1.100 でアクセス(smb)することにより録音データにアクセスできます。ほかのアプリを使う場合は、anonymousでアクセスしてください。  
+![20190821111224](https://github.com/user-attachments/assets/45380b02-7afd-4c11-adb8-20f9279b766b)
+
   
 ### 8.3 ftp/sftp  
   
 ftp/sftp で192.168.1.100 にアクセスすることによりRaspberry Piに接続できます。  
+
   
+![20190823044236](https://github.com/user-attachments/assets/cb3aa3a5-5848-4c4f-a758-fa431446a730)
+
+
 接続すると、以下のような状態になります。あとは、録音データをD&DすればPC側に転送することができます。  
+![20190823045059](https://github.com/user-attachments/assets/64dcef7b-b3d4-4894-a65a-a42eea7d8d02)
+
   
 ## ９．最後に  
   
@@ -197,6 +220,7 @@ GoogleDriveはサイズ制限が少ないので。
 
 ### 10.２ Raspberry Pi Zero Wの温度  
   
+![20190821112437](https://github.com/user-attachments/assets/4b118c10-94c6-4010-b362-149014ac95be)
 
 ・アイドル時  
 使用電流 : 約40mA  
