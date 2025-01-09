@@ -34,7 +34,8 @@ Bookworm
 ## 6. raspberrypiを再起動する。  
 ```
    $ sudo reboot  
-8. Webブラウザを使用してrfriendsにアクセスする。 
+```
+## 7. Webブラウザを使用してrfriendsにアクセスする。 
 ``` 
    http://xxx.xxx.xxx.xxx:8000
 ```
