@@ -52,7 +52,7 @@ LinuxPC環境では標準ツールが使えます。
 Android環境では、sshはConnectBot(Kenny Root)、smbはファイルマネージャ＋(flashlihgt+clock)、ftpはFtpCafe(Droidware UK) がおすすめ。  
 他の環境の方は、ssh,smb,ftpで検索してください。  
   
-### １．rfriends3のシステムイメージをダウンロードする。   
+## １．rfriends3のシステムイメージをダウンロードする。   
 
 イメージはraspios(Raspios GNU/Linux 11 bullseye lite)上にrfriends3をインストールし各種設定を行ったものです。
 
@@ -62,12 +62,12 @@ Android環境では、sshはConnectBot(Kenny Root)、smbはファイルマネー
 http://rfbuddy.s296.xrea.com/storage/rfriends3_1.1.2-a06_raspios_bullseye_lighttpd_20241105.zip
 http://rfbuddy.s296.xrea.com/storage/wpa_supplicant.conf
   
-### ２．イメージをmicroSDに書く。
+## ２．イメージをmicroSDに書く。
   
 zipファイルを解凍しimgファイルを抽出する。（約8GB）  
 Win32DiskImagerを使って、imgファイルをmicroSDに書く。
   
-### ３．wifiアクセス情報を追加する。
+## ３．wifiアクセス情報を追加する。
   
 有線LAN接続の場合、この設定は不要です。
 
@@ -87,12 +87,12 @@ psk="password"
 　$ wpa_passphrase "SSID" "password"
 ```  
   
-### ４．RaspberryPiにmicroSDをセットし起動する。  
+## ４．RaspberryPiにmicroSDをセットし起動する。  
   
 注意：一度起動すると、wpa_supplicant.conf は　/etc/wpa_supplicantディレクトリに移動し、boot領域からは削除されます。  
 設定を間違った場合などで再設定する場合は、wpa_supplicant.conf を再度、boot領域にコピーしてください。  
   
-### ５．rfriedns3にアクセスする。  
+＃# ５．rfriedns3にアクセスする。  
   
 Webサーバ（lighttpd）が自動で起動しているので、任意ブラウザでアクセスする。  
 http://rfriends3:8000  
@@ -110,7 +110,7 @@ RFRIENDS3 192.168.1.*** Raspberry Pi Foundation B8:27:EB:**:**:**
 ```
 こんな感じで見つかると思います。
   
-### ６．microSDの領域拡張を行う。  
+## ６．microSDの領域拡張を行う。  
   
 提供イメージは領域が縮小されているため、microSD全体を使用するように領域を拡張する必要があります。  
   
@@ -124,10 +124,96 @@ RFRIENDS3 192.168.1.*** Raspberry Pi Foundation B8:27:EB:**:**:**
 $ df -h
 ```
   
-### ７．rfriends3を最新にする。  
+## ７．rfriends3を最新にする。  
   
 ヘルプ - システム更新でfriends3を最新にする。  
   
+## ８．rfriends3の使い方    
+  
+### 8.1 使い方
+  
+使い方について、まずは以下を参照してください。  
+[チュートリアル](https://github.com/rfriends/rfriends3/wiki/%EF%BC%90%EF%BC%90%EF%BC%8E%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB)  
+  
+### 8.2 samba
+  
+PCのエクスプローラから、\\192.168.1.100 でアクセス(smb)することにより録音データにアクセスできます。ほかのアプリを使う場合は、anonymousでアクセスしてください。  
+  
+### 8.3 ftp/sftp  
+  
+ftp/sftp で192.168.1.100 にアクセスすることによりRaspberry Piに接続できます。  
+  
+接続すると、以下のような状態になります。あとは、録音データをD&DすればPC側に転送することができます。  
+  
+## ９．最後に  
+  
+以上で説明は終わりです。
+  
+おそらく初心者の方にはわかりにくいと思いますが、ネットで勉強しながら頑張ってみるのも楽しいものです。挑戦した方はtwitterで一言コメントを頂ければ幸いです。  
+  
+当方ではRaspberry Pi 3 Model B/Zeroで１年以上運用しており、問題は生じておりません。ただし、24h稼働になるので、設置場所は火災等にお気を付けください。  
+  
+このイメージはmicroSDへのアクセスを極力減らすため、  
+  
+・録音はRAMディスク上で行い、番組終了後microSDにコピーしています。  
+・ログ等を極力取らない、あるいはRAMディスク上に取るようにしています。  
+  
+それでも、microSDの寿命は突然やって来ます。録音データはこまめにバックアップすることをお勧めします。自動でファイルサーバ等にムーブする処理を追加するといいかもしれません。  
+  
+なお、本イメージを使ったことによる一切の責任は当方にはありません。  
+  
+## １０．おまけ  
+  
+### 10.1 Rfriends2/3 for Raspberry Pi イメージの作り方  
+  
+イメージ作成は以下の手順で行いました。当方で稼働しているラジオサーバは32GBのmicroSDで運用しています。これをそのままイメージ化すると大きくなりすぎます。  
+そこで、  
+  
+１）データ整理  
+録音データを他に退避後、消去しました。  
+  
+２）領域縮小  
+gparted で領域を約3GBに縮小しました。  
+  
+３）使用領域調査  
+```
+$ sudo fdisk -l /dev/sdb
+```
+により使用している領域を把握  
+  
+４）イメージのバックアップ  
+```
+$ sudo dd if=/dev/sdb of=***/rfriends*.img count=****** bs=512
+```
+でイメージのバックアップを取りました。  
+  
+５）完成  
+これにより、4GBのmicroSDでも使用できるイメージ（約 3.1GB）が作成できました。  
+  
+６）アップロード  
+できたイメージをzipに圧縮（約 1.6GB）し、GoogleDriveにアップロードしました。  
+  
+GoogleDriveはサイズ制限が少ないので。  
+
+### 10.２ Raspberry Pi Zero Wの温度  
+  
+
+・アイドル時  
+使用電流 : 約40mA  
+CPU温度 : 40.1’C  
+  
+・タイムフリー一括ダウンロード時  
+使用電流 : 約140mA  
+CPU温度 : 48.7’C  
+  
+CPU温度は以下のコマンドで取得できます。  
+```
+$ vcgencmd measure_temp
+temp=48.7’C
+```
+  
+
+
 以上
 
 
