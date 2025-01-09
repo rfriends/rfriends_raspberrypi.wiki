@@ -119,7 +119,7 @@ http://www.advanced-ip-scanner.com
 ```
 RFRIENDS3 192.168.1.*** Raspberry Pi Foundation B8:27:EB:**:**:**
 ```
-こんな感じで見つかると思います。
+こんな感じで見つかると思います。  
 ![20230720011542-500x392](https://github.com/user-attachments/assets/554e93f2-2fa6-4baf-898c-2e88f568011d)
 
   
