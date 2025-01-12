@@ -1,21 +1,43 @@
 ## rfriends3 for RaspebrryPiの使用方法（スクリプト編）    
   
+## 1. 純正のimagerを使用してmicroSDを作成する。     
+   https://www.raspberrypi.com/software/  
+  
+### 1.1 Raspberry Pi デバイス  
+インストールするラズベリーパイの機種を選択
+  
+### 1.2 OS  
+インストールするOSを選択
+  
 Bullseye  
 ![bbulls](https://github.com/user-attachments/assets/b70bfbd6-53d4-4ff8-9e96-c73969b3fde8)
   
 Bookworm  
 ![book](https://github.com/user-attachments/assets/8fe74637-4cb6-44ca-863d-e07c685ab105)
   
+### 1.3 ストレージ  
+セットしているmicroSDを選択  
   
-## 1. 純正のimagerを使用してmicroSDを作成する。     
-   https://www.raspberrypi.com/software/  
+### 1.4 設定を編集する  
+  
+・一般   
+> [!NOTE]
+> ホスト名、ユーザ名、SSID、パスワードは環境に合わせて設定する。   
+
+![clip_10](https://github.com/user-attachments/assets/a146fc38-f61e-4683-9501-2f3628dc3cd6)
+
+
+・サービス  
+SSHを有効化する  
+  
+ 
 ## 2. microSDをraspberrypiにセットし起動する。   
    初回起動時は領域拡張を行うのでmicroSDのサイズによっては時間がかかります。    
    緑のランプが点滅から点灯になるのを待ってください。  
 ## 3. sshでraspberrypiにアクセスする。  
-   ホスト名 myrf3、ユーザ名 rpiuserの場合、  
+   ホスト名 rpi-1、ユーザ名 rpiの場合、  
 ```
-   ssh rpiuser@myrf3  
+   ssh rpi@rpi-1
 ```
    でアクセスできます。  
 ## 4. システムを最新にし、gitアプリをインストールする。  
