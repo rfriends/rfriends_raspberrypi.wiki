@@ -3,8 +3,12 @@
 ## 1. 純正のimagerを使用してmicroSDを作成する。     
    https://www.raspberrypi.com/software/  
   
+![clip_11](https://github.com/user-attachments/assets/5645a43a-3e0b-49f2-84c4-ef7516cd6017)
+
+  
 ### 1.1 Raspberry Pi デバイス  
-インストールするラズベリーパイの機種を選択
+インストールするラズベリーパイの機種を選択  
+例 : Raspberry PI Zero 2 W
   
 ### 1.2 OS  
 インストールするOSを選択
@@ -17,6 +21,9 @@ Bookworm
   
 ### 1.3 ストレージ  
 セットしているmicroSDを選択  
+  
+> [!CAUTION]
+> これを間違えると、ほかのデバイスにOSを書き込んでしまいます。
   
 ### 1.4 設定を編集する  
   
